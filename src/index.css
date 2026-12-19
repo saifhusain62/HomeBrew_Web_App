@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Urbanist", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f6f6f3;
+  --color-ink: #20201f;
+  --color-ink-700: #3d3d3a;
+  --color-subtle: #5e5e59;
+  --color-muted: #6b6b66;
+  --color-faint: #a3a39e;
+  --color-line: #e8e8e4;
+  --color-line-soft: #efefeb;
+  --color-fill: #f4f4f1;
+
+  --color-honey-50: #fff8e6;
+  --color-honey-100: #fef2cc;
+  --color-honey-200: #fde7a6;
+  --color-honey-300: #fbdd8c;
+  --color-honey-400: #f8cf63;
+  --color-honey-500: #f5be38;
+  --color-honey-600: #e2a21a;
+  --color-honey-800: #8a5a00;
+
+  --color-success: #1f9d55;
+  --color-success-soft: #d7f5b8;
+  --color-success-ink: #2a5a10;
+  --color-danger: #d93a30;
+  --color-danger-soft: #ffe1dd;
+  --color-danger-ink: #b42318;
+  --color-info: #1f5bbf;
+  --color-info-soft: #dce9fd;
+
+  --radius-card: 24px;
+  --radius-panel: 28px;
+  --radius-inner: 20px;
+
+  --shadow-card: 0 1px 2px 0 rgba(20, 20, 18, 0.04), 0 8px 24px -6px rgba(20, 20, 18, 0.05);
+  --shadow-pop: 0 2px 4px 0 rgba(20, 20, 18, 0.05), 0 18px 40px -12px rgba(20, 20, 18, 0.16);
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body { font-feature-settings: "cv11", "ss01"; }
+
+.font-display { letter-spacing: -0.02em; }
+
+/* ---------------------------- Custom scrollbar ---------------------------- */
+/* Chrome / Edge / Safari: honey thumb on the canvas colour */
+::-webkit-scrollbar { width: 12px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-canvas); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-honey-400), var(--color-honey-600));
+  border: 3px solid var(--color-canvas);
+  border-radius: 999px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--color-honey-500), #c98a0e); }
+::-webkit-scrollbar-thumb:active { background: var(--color-honey-800); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Inner scroll areas (tables, menus, drawers) get a slimmer bar on a clear track */
+* ::-webkit-scrollbar { width: 8px; height: 8px; }
+* ::-webkit-scrollbar-track { background: transparent; }
+* ::-webkit-scrollbar-thumb {
+  background: var(--color-honey-300);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+* ::-webkit-scrollbar-thumb:hover { background: var(--color-honey-500); background-clip: padding-box; }
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--color-honey-500) var(--color-canvas); }
+  * { scrollbar-color: var(--color-honey-300) transparent; scrollbar-width: thin; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ------------------------------ Custom cursor ----------------------------- */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * { cursor: none !important; }
+  html.has-custom-cursor input:not([type="checkbox"]):not([type="radio"]),
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor [contenteditable="true"] { cursor: text !important; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Honey gradient panel used for right-hand columns and auth hero */
+.honey-panel {
+  background-color: #fbf6e6;
+  background-image:
+    radial-gradient(420px 420px at 100% 0, rgba(252, 216, 107, 0.95), rgba(252, 216, 107, 0) 100%),
+    radial-gradient(340px 340px at 0 20%, rgba(255, 217, 196, 0.8), rgba(255, 217, 196, 0) 100%),
+    radial-gradient(440px 440px at 5% 70%, rgba(207, 232, 245, 0.8), rgba(207, 232, 245, 0) 100%),
+    radial-gradient(360px 360px at 100% 62%, rgba(221, 242, 220, 0.6), rgba(221, 242, 220, 0) 100%),
+    radial-gradient(420px 420px at 90% 100%, rgba(252, 233, 188, 0.75), rgba(252, 233, 188, 0) 100%);
+}
+
+.auth-hero {
+  background-color: #fbf6ea;
+  background-image:
+    radial-gradient(600px 520px at 100% 0, rgba(252, 216, 107, 0.95), rgba(252, 216, 107, 0) 100%),
+    radial-gradient(520px 520px at 0 0, rgba(255, 210, 190, 0.75), rgba(255, 210, 190, 0) 100%),
+    radial-gradient(620px 620px at 0 85%, rgba(207, 232, 245, 0.85), rgba(207, 232, 245, 0) 100%),
+    radial-gradient(520px 520px at 100% 60%, rgba(221, 242, 220, 0.7), rgba(221, 242, 220, 0) 100%),
+    radial-gradient(600px 500px at 80% 100%, rgba(252, 226, 160, 0.8), rgba(252, 226, 160, 0) 100%);
+}
+
+.hex-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.17 V48.5 L28 64.67 L0 48.5 V16.17 Z M28 64.67 V97' fill='none' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 40px 69px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 70%);
+  mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 70%);
+}
+
+.dashed-target {
+  background-image: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px);
+}
+
+::selection { background: var(--color-honey-200); }
